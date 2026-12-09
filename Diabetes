@@ -1,0 +1,33 @@
+
+import streamlit as st
+import pandas as pd
+from sklearn.linear_model import LogisticRegression
+
+# Load dataset
+data = pd.read_csv("diabetes.csv")
+
+# Input and output
+X = data[['Pregnancies', 'Glucose', 'BloodPressure',
+          'BMI', 'Age']]
+y = data['Outcome']
+
+# Train model
+model = LogisticRegression(max_iter=1000)
+model.fit(X, y)
+
+# Streamlit GUI
+st.title("Diabetes Prediction")
+
+p = st.number_input("Pregnancies")
+g = st.number_input("Glucose")
+bp = st.number_input("Blood Pressure")
+bmi = st.number_input("BMI")
+age = st.number_input("Age")
+
+if st.button("Predict"):
+    result = model.predict([[p, g, bp, bmi, age]])
+
+    if result[0] == 1:
+        st.success("Diabetic")
+    else:
+        st.success("Not Diabetic")
